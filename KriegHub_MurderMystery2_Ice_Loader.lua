@@ -37,10 +37,17 @@ local function launch()
     end
     local previousText=read(manifestPath)
     local previous=decode(previousText)
-    local fetched,text=pcall(function()
-        return game:HttpGet(root.."main/KriegHub_MurderMystery2_Ice.version.json?v="..tostring(os.time()))
-    end)
-    local manifest=fetched and decode(text) or nil
+    local now=os.time()
+    local age=previous and type(previous.checkedAt)=="number" and now-previous.checkedAt or math.huge
+    local fresh=age>=0 and age<30 and globals.KriegIceForceUpdate~=true
+    local manifest=fresh and previous or nil
+    if not manifest then
+        local fetched,text=pcall(function()
+            return game:HttpGet(root.."main/KriegHub_MurderMystery2_Ice.version.json?v="..tostring(now))
+        end)
+        manifest=fetched and decode(text) or nil
+        if manifest then manifest.checkedAt=now end
+    end
     manifest=manifest or previous
     assert(manifest,"Krieg Hub: update check failed; no cached version is available")
     local function obtain(info)
