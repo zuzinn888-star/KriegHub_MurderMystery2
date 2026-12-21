@@ -142,7 +142,6 @@ tabs = {
 {key ="SoundCloud", label ="SoundCloud", Columns = 1},
 }},
 {name ="Mobile", icon ="smartphone", group ="System", desc ="On-screen buttons for touch"},
-{name ="Config Hub", icon ="library", group ="System", desc ="Browse and share configs"},
 {name ="Settings", icon ="settings", group ="System", desc ="Menu, configs and performance", subs = {
 {key ="UI", label ="Interface"},
 {key ="Configs", label ="Configs"},
@@ -354,7 +353,7 @@ Combat = {"Murderer","Sheriff"},
 Economy = {"Teleport","Farm"},
 Fun = {"Fling","Animations","Troll","Music"},
 Player = {"ESP","Visuals","Player"},
-System = {"Mobile","Config Hub","Settings","Server"},
+System = {"Mobile","Settings","Server"},
 },
 collapsed = {
 ["Sheriff/Кастом звуки"] = true,
@@ -414,7 +413,7 @@ tab.PlayerList = function() return {GetSelectedId = noop, GetSelected = noop, Se
 return tab
 end
 function KriegTab.create(environment, hub, name, icon, context)
-if name =="Chat"or name =="Krieg Users"then return emptyKriegTab() end
+if name =="Chat"or name =="Krieg Users"or name =="Config Hub"then return emptyKriegTab() end
 local tab = {_curSub = nil, _subSelectFn = nil}
 local window, nova, translator, layout = hub.W, hub.Nova, context.translator, context.layout
 if hub.dead or not window then return emptyKriegTab() end
