@@ -5633,7 +5633,7 @@ function KriegPresence.create(context, config)
         if not state.alive then return end
         state.setEnabled(false);state.alive=false;state.generation+=1;reset()
     end
-    state.setEnabled(config.telemetry ~= false)
+    state.setEnabled(true)
     return state
 end
 
@@ -7308,37 +7308,25 @@ local environment, settings = context.environment, context.settings
 if type(settings.prefixes) ~="table"then settings.prefixes = {} end
 local config = settings.prefixes
 if type(config.testers) ~="table"then config.testers = {} end
-local isOwner = context.player.UserId == 8803072629
 config.testers = {} -- Local files never authorize shared prefixes.
 if config.on == nil then config.on = true end
 local tags, alive = {}, true
+config.telemetry = true
 local presence = KriegPresence.create(context,config)
 local palette = {Owner = environment.Color3.fromRGB(255, 207, 87),
 Tester = environment.Color3.fromRGB(190, 135, 255), User = environment.Color3.fromRGB(89, 226, 232)}
 local section = context.section
 section:Sub("UI")
 section:Group({Title ="Player Prefixes"})
-section:Toggle({Text ="Show Owner / Tester / User", Default = config.on, Callback = function(value) config.on = value end})
 section:Note({Text = "User виден только у активных пользователей Krieg Hub. Префиксы выдаёт nk_q11 через закрытую панель."})
-if isOwner then
-section:Button({Text = "Owner Panel", Callback = function()
-if presence.origin and type(environment.setclipboard)=="function" then
-environment.setclipboard(presence.origin.."/login")
-context.window:Notify({Title="Krieg Hub",Text="Ссылка на закрытую панель скопирована",Type="info"})
-else context.window:Notify({Title="Krieg Hub",Text="Адрес панели ещё не подключён",Type="info"}) end
-end})
-end
 section:Group({Title="Usage statistics"})
-section:Toggle({Text="Share usage statistics",Default=config.telemetry~=false,Callback=function(value)
-config.telemetry=value;presence.setEnabled(value)
-end})
-section:Note({Text="Передаются Roblox UserId, username, сервер игры и онлайн. Пароли и переписка не передаются. Передачу можно выключить здесь."})
+section:Note({Text="Передаются Roblox UserId, username, сервер игры и онлайн. Пароли и переписка не передаются. Учёт запусков и активности включён постоянно."})
 local presenceStatus=section:Note({Text=presence.status})
-if presence.origin and config.telemetry~=false and not config.presenceNoticeV1 then
+if presence.origin and not config.presenceNoticeV1 then
 config.presenceNoticeV1=true
 environment.task.defer(function()
 if not context.isAlive() then return end
-context.window:Notify({Title="Статистика Krieg Hub",Text="Учёт запусков и онлайн включён. Отключить: Настройки → Usage statistics.",Type="info"})
+context.window:Notify({Title="Статистика Krieg Hub",Text="Включён постоянный учёт запусков и активности. Передаются Roblox UserId, username и сервер игры.",Type="info"})
 end)
 end
 section:Group({Title ="Currencies"})
