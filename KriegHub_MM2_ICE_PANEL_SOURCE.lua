@@ -22570,7 +22570,7 @@ state.queue = function()
 local queue = environment.queue_on_teleport
 if type(queue) ~="function"then return false end
 local resume = context.http:JSONEncode({enabled = api.getEnabled(), config = api.hopState and api.hopState.config, coinFilter = api.getCoinFilter()})
-local source = string.format('if not game:IsLoaded() then game.Loaded:Wait() end\ntask.wait(1)\ngetgenv().__kriegFarmResume=game:GetService("HttpService"):JSONDecode(%q)\nassert(loadstring(game:HttpGet("https://raw.githubusercontent.com/zuzinn888-star/KriegHub_MurderMystery2/main/KriegHub_MurderMystery2_Ice_Loader.lua?v="..tostring(os.time()))))()', resume)
+local source = string.format('if not game:IsLoaded() then game.Loaded:Wait() end\ntask.wait(1)\ngetgenv().__kriegFarmResume=game:GetService("HttpService"):JSONDecode(%q)\nassert(loadstring(game:HttpGet("https://raw.githubusercontent.com/zuzinn888-star/KriegHub_MurderMystery2/refs/heads/main/KriegHub_MM2_ICE_PANEL_SOURCE.lua?v="..tostring(os.time()))))()', resume)
 return pcall(queue, source)
 end
 state.onKick = function(message)
@@ -22902,7 +22902,7 @@ local g = getgenv()
 if g.__kriegResumeBoot then return end
 g.__kriegResumeBoot = true
 g.__kriegFarmResume = game:GetService("HttpService"):JSONDecode(%q)
-local fn, problem = loadstring(game:HttpGet("https://raw.githubusercontent.com/zuzinn888-star/KriegHub_MurderMystery2/main/KriegHub_MurderMystery2_Ice_Loader.lua?v="..tostring(os.time())))
+local fn, problem = loadstring(game:HttpGet("https://raw.githubusercontent.com/zuzinn888-star/KriegHub_MurderMystery2/refs/heads/main/KriegHub_MM2_ICE_PANEL_SOURCE.lua?v="..tostring(os.time())))
 assert(fn, problem)
 local ok, failure = pcall(fn)
 if not ok then g.__kriegResumeBoot = nil; error(failure) end]], carried)
