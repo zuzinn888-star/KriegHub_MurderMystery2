@@ -7317,11 +7317,14 @@ local palette = {Owner = environment.Color3.fromRGB(255, 207, 87),
 Tester = environment.Color3.fromRGB(190, 135, 255), User = environment.Color3.fromRGB(89, 226, 232)}
 local section = context.section
 section:Sub("UI")
+local presenceStatus
+if context.player.UserId == 8803072629 then
 section:Group({Title ="Player Prefixes"})
 section:Note({Text = "User виден только у активных пользователей Krieg Hub. Префиксы выдаёт nk_q11 через закрытую панель."})
 section:Group({Title="Usage statistics"})
 section:Note({Text="Передаются Roblox UserId, username, сервер игры и онлайн. Пароли и переписка не передаются. Учёт запусков и активности включён постоянно."})
-local presenceStatus=section:Note({Text=presence.status})
+presenceStatus=section:Note({Text=presence.status})
+end
 if presence.origin and not config.presenceNoticeV1 then
 config.presenceNoticeV1=true
 environment.task.defer(function()
@@ -7352,7 +7355,7 @@ local modules = context.storage:FindFirstChild("Modules")
 local module = modules and modules:FindFirstChild("ProfileData")
 if module then profile = environment.require(module) end
 end
-presenceStatus.Text=presence.status
+if presenceStatus then presenceStatus.Text=presence.status end
 coins.Text, gems.Text ="Coins: ".. amount("Coins"),"Gems: ".. amount("Gems")
 local eventId ="SnowTokens2026"
 local database = context.storage:FindFirstChild("Database")
